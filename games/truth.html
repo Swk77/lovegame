@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>真心话大冒险转盘</title>
+  <script>try{var m=JSON.parse(localStorage.getItem('themeMode'));if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>window.APP_BASE='../';</script>
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    <div class="my-bg" id="my-bg" hidden>
+      <div class="moon m1"></div>
+      <div class="moon m2"></div>
+      <div class="moon m3"></div>
+    </div>
+
+    <div class="navbar">
+      <div class="nav-left">
+        <button class="nav-icon" id="btn-back" title="返回">
+          <span class="uicon"></span>
+        </button>
+      </div>
+      <div class="nav-title" id="nav-title">真心话大冒险转盘</div>
+      <div class="nav-right">
+        <button class="nav-icon" id="btn-rules" title="游戏规则">
+          <span class="uicon"></span>
+        </button>
+        <button class="nav-icon" id="btn-restart" title="重新开始">
+          <span class="uicon"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="game-scroll" id="game-scroll">
+      <div class="truth-page" id="truth-page">
+        <p class="truth-tagline" id="truth-tagline">转盘抽选玩家与题目，真心话和大冒险轮番上阵。</p>
+
+        <div class="truth-grid">
+          <div class="truth-main">
+            <div class="truth-turn">
+              <span class="truth-turn-label">当前回合</span>
+              <b id="turn-name">—</b>
+            </div>
+
+            <div class="truth-wheel-wrap">
+              <div class="truth-wheel" id="wheel">
+                <div class="truth-wheel-disc" id="wheel-disc">
+                  <div class="truth-segs" id="wheel-segs" aria-hidden="true"></div>
+                </div>
+                <div class="truth-pointer" aria-hidden="true">
+                  <svg width="36" height="50" viewBox="0 0 40 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 0L0 50L20 45V0Z" fill="#374151"/>
+                    <path d="M20 0L40 50L20 45V0Z" fill="#1F2937"/>
+                    <path d="M20 0V45" stroke="#4B5563" stroke-width="0.5"/>
+                  </svg>
+                </div>
+                <button class="truth-center" id="wheel-center" type="button">
+                  <span id="wheel-center-txt">旋转</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="truth-actions">
+              <button class="pop-btn primary" id="btn-spin-player" type="button">转盘选人</button>
+              <button class="pop-btn truth-b" id="btn-truth" type="button">真心话</button>
+              <button class="pop-btn dare-b" id="btn-dare" type="button">大冒险</button>
+            </div>
+            <p class="truth-status" id="truth-status" role="status"></p>
+          </div>
+
+          <div class="truth-side">
+            <div class="tip-box">
+              <div class="side-head">玩家人数 (<span id="player-count">3</span>)</div>
+              <button class="pop-btn primary full" id="btn-add-player" type="button">+ 新增玩家</button>
+              <div class="truth-players" id="player-list"></div>
+            </div>
+
+            <div class="tip-box">
+              <div class="truth-toggle" id="row-seq">
+                <span>按顺序轮流</span>
+                <span class="tswitch" id="sw-seq" role="switch" tabindex="0"><i></i></span>
+              </div>
+              <div class="truth-toggle" id="row-norepeat">
+                <span>结果不重复</span>
+                <span class="tswitch" id="sw-norepeat" role="switch" tabindex="0"><i></i></span>
+              </div>
+              <div class="truth-nr-row" id="norepeat-row" hidden>
+                <span class="truth-nr-txt" id="drawn-count">已抽取 0 道题</span>
+                <button class="pop-btn ghost small" id="btn-reset-drawn" type="button">重置抽题记录</button>
+              </div>
+              <p class="side-desc" id="norepeat-desc">本次游戏中每道题只抽一次，重置后可重新抽取。</p>
+            </div>
+
+            <div class="tip-box">
+              <div class="side-head">题库管理</div>
+              <p class="side-desc">点击题库选择聚会场景，再编辑真心话与大冒险，让题目适合在场的每个人。</p>
+              <div class="form-row">
+                <label>当前题库</label>
+                <select id="lib-select" class="lib-select"></select>
+              </div>
+              <div class="form-actions">
+                <button class="pop-btn ghost" id="btn-edit-truths" type="button">编辑真心题</button>
+                <button class="pop-btn ghost" id="btn-edit-dares" type="button">编辑冒险题</button>
+              </div>
+              <div class="form-row">
+                <label>另存为</label>
+                <input id="lib-newname" class="form-input" maxlength="12" placeholder="输入新题库名称">
+              </div>
+              <div class="form-actions">
+                <button class="pop-btn ghost" id="btn-lib-saveas" type="button">另存为新题库</button>
+                <button class="pop-btn ghost" id="btn-lib-del" type="button">删除题库</button>
+                <button class="pop-btn ghost" id="btn-lib-reset" type="button">恢复默认</button>
+              </div>
+            </div>
+
+            <div class="card-tip">转盘抽选玩家与题目，真心话和大冒险轮番上阵。聚会、情侣题库随心切换。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- rules popup -->
+  <div class="overlay" id="rules-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top">游戏规则</div>
+      <div class="tip-text" style="text-align:left;align-items:flex-start;font-size:14px;">
+        1. 新增并命名玩家，点击「转盘选人」抽出本轮的主角<br>
+        2. 选中玩家后选择真心话或大冒险，转盘再从题库中抽出题目<br>
+        3. 打开「按顺序轮流」时不再转盘选人，而是按玩家顺序依次进行<br>
+        4. 打开「结果不重复」后每道题只抽一次，可随时重置抽题记录<br>
+        5. 可在题库管理中切换聚会场景题库，或编辑、另存自己的题目
+      </div>
+      <div class="icon-father" id="rules-close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- mode choice popup -->
+  <div class="overlay" id="choice-popup">
+    <div class="tip-box truth-choice" style="min-height:auto;">
+      <div class="truth-choice-title">轮到你了<br><b id="choice-name">玩家</b></div>
+      <p class="side-desc" style="text-align:center;">选择一项继续揭晓挑战。</p>
+      <div class="truth-choice-btns">
+        <button class="truth-big truth-b" id="choice-truth" type="button">
+          <span class="truth-big-mark">?</span>
+          <span>真心话</span>
+        </button>
+        <button class="truth-big dare-b" id="choice-dare" type="button">
+          <span class="truth-big-mark">!</span>
+          <span>大冒险</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- result popup -->
+  <div class="overlay" id="result-popup">
+    <div class="truth-result" id="result-card">
+      <div class="truth-result-head" id="result-head">
+        <button class="truth-result-x" id="result-close" type="button" aria-label="关闭">✕</button>
+        <div class="truth-result-fade"></div>
+      </div>
+      <div class="truth-result-body">
+        <div class="truth-result-badge" id="result-badge">?</div>
+        <div class="truth-result-kind" id="result-kind">真心话</div>
+        <h3 class="truth-result-name" id="result-name">玩家</h3>
+        <div class="truth-result-prompt"><p id="result-prompt"></p></div>
+        <button class="pop-btn primary full" id="result-ok" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- prompt manager popup -->
+  <div class="overlay" id="manager-popup">
+    <div class="popup-col" id="manager-col">
+      <div class="popup-head" id="manager-title">编辑真心话题库</div>
+      <p class="side-desc" id="manager-desc">可以直接改写内建题目，或重置为原始文案。</p>
+      <div class="manager-list" id="manager-list"></div>
+      <div class="form-actions">
+        <button class="pop-btn ghost" id="manager-add" type="button">+ 新增题目</button>
+        <button class="pop-btn ghost" id="manager-reset" type="button">全部重置</button>
+        <button class="pop-btn primary" id="manager-done" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- confirm popup -->
+  <div class="overlay" id="confirm-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top" id="confirm-title">提示</div>
+      <div class="tip-text" id="confirm-text"></div>
+      <div style="display:flex;gap:14px;margin-top:8px;">
+        <button id="confirm-cancel" class="pop-btn ghost">取消</button>
+        <button id="confirm-ok" class="pop-btn primary">确定</button>
+      </div>
+      <div class="icon-father" id="confirm-close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/guard.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/truth-data.js"></script>
+  <script src="../js/truth.js"></script>
+</body>
+</html>

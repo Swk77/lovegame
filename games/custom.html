@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>自定义棋盘</title>
+  <script>try{var m=JSON.parse(localStorage.getItem('themeMode'));if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>window.APP_BASE='../';</script>
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="my-bg" id="my-bg" hidden>
+      <div class="moon m1"></div>
+      <div class="moon m2"></div>
+      <div class="moon m3"></div>
+    </div>
+
+  <nav class="navbar">
+    <button class="nav-back" id="btn-back" type="button" aria-label="返回">
+      <span class="uicon"></span>
+    </button>
+    <div class="nav-title" id="nav-title">自定义棋盘</div>
+  </nav>
+
+  <main class="custom-page">
+    <section class="custom-card">
+      <div class="custom-card-head fold-head" id="board-fold">
+        <span>我的棋盘 <span class="fold-cnt" id="board-count">0</span></span>
+        <svg class="fold-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+      </div>
+      <div class="board-list" id="board-list" hidden></div>
+    </section>
+
+    <section class="custom-card">
+      <div class="custom-card-head">
+        <span>棋盘名称</span>
+        <input type="text" id="custom-name" maxlength="15" placeholder="给棋盘起个名字（最多15字）">
+      </div>
+    </section>
+
+    <section class="custom-card">
+      <div class="custom-card-head fold-head" id="task-fold">
+        <span>任务列表（40 格）</span>
+        <span class="fold-right">
+          <button class="mini-btn" id="btn-random" type="button">随机生成</button>
+          <svg class="fold-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+        </span>
+      </div>
+      <div class="custom-list" id="custom-list"></div>
+    </section>
+
+    <div class="custom-actions">
+      <button class="mini-btn big" id="btn-export" type="button">导出 JSON</button>
+      <button class="mini-btn big" id="btn-import" type="button">导入 JSON</button>
+      <input type="file" id="file-import" accept=".json,application/json" hidden>
+    </div>
+
+    <button class="custom-save" id="btn-save" type="button">保存棋盘</button>
+    <p class="custom-tip">第 1 格固定为“起点”，第 40 格固定为“终点”。支持多棋盘管理、导出/导入。</p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/guard.js"></script>
+  <script src="../js/tasks.js"></script>
+  <script src="../js/custom.js"></script>
+</body>
+</html>

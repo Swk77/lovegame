@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>桃色老虎机</title>
+  <script>try{var m=JSON.parse(localStorage.getItem('themeMode'));if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>window.APP_BASE='../';</script>
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    <div class="my-bg" id="my-bg" hidden>
+      <div class="moon m1"></div>
+      <div class="moon m2"></div>
+      <div class="moon m3"></div>
+    </div>
+
+    <div class="navbar">
+      <div class="nav-left">
+        <button class="nav-icon" id="btn-back" title="返回">
+          <span class="uicon"></span>
+        </button>
+      </div>
+      <div class="nav-title" id="nav-title">桃色老虎机</div>
+      <div class="nav-right">
+        <button class="nav-icon" id="btn-rules" title="游戏规则">
+          <span class="uicon"></span>
+        </button>
+        <button class="nav-icon" id="btn-restart" title="重新开始">
+          <span class="uicon"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="game-scroll" id="game-scroll">
+      <div class="hud" id="hud">
+        <div class="hud-card" data-party="0">
+          <img class="hud-av" id="hud-av-0" src="../static/avatar/man.png" alt="">
+          <div class="hud-meta">
+            <div class="hud-name" id="hud-name-0">玩家1</div>
+            <div class="hud-sub">欲望 <b id="hud-score-0">0</b> / <b id="hud-goal-0">500</b></div>
+          </div>
+        </div>
+        <div class="hud-vs">VS</div>
+        <div class="hud-card" data-party="1">
+          <img class="hud-av" id="hud-av-1" src="../static/avatar/woman.png" alt="">
+          <div class="hud-meta">
+            <div class="hud-name" id="hud-name-1">玩家2</div>
+            <div class="hud-sub">欲望 <b id="hud-score-1">0</b> / <b id="hud-goal-1">500</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slots-page" id="slots-page">
+        <div class="slots-result" id="slots-result">
+          <span class="slots-hand" id="slots-hand"></span>
+          <span class="slots-delta" id="slots-delta"></span>
+          <div class="slots-combo" id="slots-combo"></div>
+        </div>
+
+        <div class="slots-stage" id="slots-stage">
+          <div class="reel" data-axis="0"><div class="reel-head" id="reel-head-0">地点</div><div class="reel-viewport"><div class="reel-strip" id="reel-0"></div></div></div>
+          <div class="reel" data-axis="1"><div class="reel-head" id="reel-head-1">动作</div><div class="reel-viewport"><div class="reel-strip" id="reel-1"></div></div></div>
+          <div class="reel" data-axis="2"><div class="reel-head" id="reel-head-2">部位</div><div class="reel-viewport"><div class="reel-strip" id="reel-2"></div></div></div>
+          <div class="slots-centerline" aria-hidden="true"></div>
+        </div>
+
+        <div class="slots-bomb" id="slots-bomb" hidden>
+          <span class="slots-bomb-icon">炸弹</span>
+          <div class="slots-bomb-bar"><i id="slots-bomb-fill"></i></div>
+          <span class="slots-bomb-txt" id="slots-bomb-txt">0/5</span>
+        </div>
+
+        <button class="slots-action" id="slots-action" type="button">开始旋转</button>
+
+        <div class="slots-players">
+          <div class="slots-player" id="player-0">
+            <div class="slots-p-head">
+              <span class="slots-dot" id="dot-0"></span>
+              <span class="slots-p-name" id="pname-0">玩家1</span>
+              <span class="slots-p-score" id="pscore-0">0</span>
+            </div>
+            <div class="slots-bar"><i id="pbar-0"></i></div>
+          </div>
+          <div class="slots-player" id="player-1">
+            <div class="slots-p-head">
+              <span class="slots-dot" id="dot-1"></span>
+              <span class="slots-p-name" id="pname-1">玩家2</span>
+              <span class="slots-p-score" id="pscore-1">0</span>
+            </div>
+            <div class="slots-bar"><i id="pbar-1"></i></div>
+          </div>
+        </div>
+
+        <div class="slots-tools">
+          <div class="slots-goal">
+            <span>胜利分</span>
+            <input class="slots-goal-input" id="win-score" type="number" min="50" max="9999" step="50" value="500">
+          </div>
+          <button class="pop-btn ghost" id="btn-editor" type="button">编辑内容库</button>
+        </div>
+
+        <div class="card-tip" id="slots-tip">三轴停下的地点 · 动作 · 部位组成你的亲密时刻，欲望条先满者获胜</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- rules popup -->
+  <div class="overlay" id="rules-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top">游戏规则</div>
+      <div class="tip-text" style="text-align:left;align-items:flex-start;font-size:14px;">
+        1. 双方轮流点击「开始旋转」，三轴停下组成地点 · 动作 · 部位<br>
+        2. 每次随机发三张扑克牌按牌型计分：同花顺 500、777 300、豪华三条 200、三条 100、顺子 50、同花 30、对子 10<br>
+        3. 无牌型扣 5 分，连续 5 次触发炸弹再扣 50 分<br>
+        4. 114 / 514 特殊牌型加 150 分，欲望条先达到胜利分者获胜
+      </div>
+      <div class="icon-father" id="rules-close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- win popup -->
+  <div class="overlay" id="win-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top">欲望达成！</div>
+      <div class="tip-text" id="win-text">欲望条满了！</div>
+      <div style="display:flex;gap:14px;margin-top:8px;">
+        <button id="win-close" class="pop-btn ghost">关闭</button>
+        <button id="win-again" class="pop-btn primary">再玩一局</button>
+      </div>
+      <div class="icon-father" id="win-x">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- content editor popup -->
+  <div class="overlay" id="editor-popup">
+    <div class="popup-col" id="editor-col">
+      <div class="popup-head">编辑内容库</div>
+
+      <div class="tip-box">
+        <div class="form-row">
+          <label>内容库</label>
+          <select id="lib-select" class="lib-select"></select>
+        </div>
+        <div class="form-actions">
+          <button class="pop-btn ghost" id="lib-apply" type="button">切换</button>
+          <button class="pop-btn ghost" id="lib-saveas" type="button">另存为</button>
+          <button class="pop-btn ghost" id="lib-del" type="button">删除</button>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="form-row"><label>玩家1 名字</label><input id="edit-name-0" class="form-input" maxlength="8"></div>
+        <div class="form-row"><label>玩家2 名字</label><input id="edit-name-1" class="form-input" maxlength="8"></div>
+        <div class="form-row"><label>胜利分数</label><input id="edit-goal" class="form-input" type="number" min="50" max="9999" step="50"></div>
+      </div>
+
+      <div class="axis-editor" data-axis="0">
+        <div class="axis-head"><input class="axis-label" id="label-0" maxlength="6"><button class="pop-btn ghost axis-add" type="button">+ 添加</button></div>
+        <div class="axis-list" id="list-0"></div>
+      </div>
+      <div class="axis-editor" data-axis="1">
+        <div class="axis-head"><input class="axis-label" id="label-1" maxlength="6"><button class="pop-btn ghost axis-add" type="button">+ 添加</button></div>
+        <div class="axis-list" id="list-1"></div>
+      </div>
+      <div class="axis-editor" data-axis="2">
+        <div class="axis-head"><input class="axis-label" id="label-2" maxlength="6"><button class="pop-btn ghost axis-add" type="button">+ 添加</button></div>
+        <div class="axis-list" id="list-2"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="pop-btn ghost" id="editor-reset" type="button">恢复默认内容</button>
+        <button class="pop-btn primary" id="editor-close" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- confirm popup -->
+  <div class="overlay" id="confirm-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top" id="confirm-title">提示</div>
+      <div class="tip-text" id="confirm-text"></div>
+      <div style="display:flex;gap:14px;margin-top:8px;">
+        <button id="confirm-cancel" class="pop-btn ghost">取消</button>
+        <button id="confirm-ok" class="pop-btn primary">确定</button>
+      </div>
+      <div class="icon-father" id="confirm-close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/guard.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/slots.js"></script>
+</body>
+</html>

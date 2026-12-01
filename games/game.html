@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>飞行棋</title>
+  <script>try{var m=JSON.parse(localStorage.getItem('themeMode'));if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>window.APP_BASE='../';</script>
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    <div class="my-bg" id="my-bg" hidden>
+      <div class="moon m1"></div>
+      <div class="moon m2"></div>
+      <div class="moon m3"></div>
+    </div>
+
+    <div class="navbar">
+      <div class="nav-left">
+        <button class="nav-icon" id="btn-back" title="返回">
+          <span class="uicon"></span>
+        </button>
+      </div>
+      <div class="nav-title" id="nav-title">基础模式</div>
+      <div class="nav-right">
+        <button class="nav-icon" id="btn-rules" title="游戏规则">
+          <span class="uicon"></span>
+        </button>
+        <button class="nav-icon" id="btn-restart" title="重新开始" hidden>
+          <span class="uicon"></span>
+        </button>
+        <button class="nav-icon" id="btn-edit" title="更多" hidden>
+          <span class="uicon"></span>
+        </button>
+        <button class="nav-icon" id="btn-menu" title="模式切换" hidden>
+          <span class="uicon"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="game-scroll" id="game-scroll">
+      <div class="hud" id="hud">
+        <div class="hud-card" data-party="0">
+          <img class="hud-av" id="hud-av-man" src="../static/avatar/man.png" alt="">
+          <div class="hud-meta">
+            <div class="hud-name">男方</div>
+            <div class="hud-bar"><i id="hud-bar-man"></i></div>
+          </div>
+          <div class="hud-step" id="hud-step-man">1</div>
+        </div>
+        <div class="hud-vs">VS</div>
+        <div class="hud-card" data-party="1">
+          <img class="hud-av" id="hud-av-woman" src="../static/avatar/woman.png" alt="">
+          <div class="hud-meta">
+            <div class="hud-name">女方</div>
+            <div class="hud-bar"><i id="hud-bar-woman"></i></div>
+          </div>
+          <div class="hud-step" id="hud-step-woman">1</div>
+        </div>
+      </div>
+      <div class="body" id="board-body">
+        <img class="avatar" id="avatar-man" src="../static/avatar/man.png" alt="">
+        <img class="avatar" id="avatar-woman" src="../static/avatar/woman.png" alt="">
+        <!-- board injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- task popup -->
+  <div class="overlay" id="task-popup">
+    <div class="tip-box">
+      <div class="tip-top" id="task-top">任务</div>
+      <div class="tip-text" id="task-text"></div>
+      <div class="icon-father" id="task-close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- rules popup -->
+  <div class="overlay" id="rules-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top">游戏规则</div>
+      <div class="tip-text" style="text-align:left;align-items:flex-start;font-size:14px;">
+        1. 摇骰子自动走棋<br>
+        2. 每个格子都有任务，也可以自行商量执行其他任务<br>
+        3. 率先走到终点的一方，获得胜利
+      </div>
+      <div class="icon-father" id="rules-close">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- confirm popup -->
+  <div class="overlay" id="confirm-popup">
+    <div class="tip-box" style="min-height:auto;">
+      <div class="tip-top" id="confirm-title">提示</div>
+      <div class="tip-text" id="confirm-text"></div>
+      <div style="display:flex;gap:14px;margin-top:8px;">
+        <button id="confirm-cancel" class="pop-btn ghost">取消</button>
+        <button id="confirm-ok" class="pop-btn primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- right mode panel -->
+  <div class="side-mask" id="side-mask"></div>
+  <div class="side-panel" id="side-panel">
+    <div class="opo">
+      <div class="my-scroll">
+        <div class="opo-tit">题库切换</div>
+        <div id="mode-btns"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- custom action sheet -->
+  <div class="sheet-mask" id="sheet-mask"></div>
+  <div class="action-sheet" id="action-sheet">
+    <div class="sheet-desc" id="sheet-desc">名称</div>
+    <div class="sheet-item" data-act="1">重玩</div>
+    <div class="sheet-item" data-act="2">编辑规则</div>
+    <div class="sheet-item" data-act="3">删除<span class="sub">注意，删除后不可恢复</span></div>
+    <div class="sheet-cancel" data-act="0">取消</div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="loading-mask show" id="loading">
+    <div class="loading-ring"></div>
+    <div class="loading-text">生成棋局中...</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/guard.js"></script>
+  <script src="../js/tasks.js"></script>
+  <script src="../js/themes.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/game.js"></script>
+</body>
+</html>
