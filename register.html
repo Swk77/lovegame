@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>注册 · 情侣游戏</title>
+  <script>try{var m=JSON.parse(localStorage.getItem('themeMode'));if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>window.APP_BASE='';</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">注册账号</div>
+      <div class="auth-sub">使用卡密开通，设置你自己的凭证</div>
+
+      <div class="auth-tip" id="rg-tip"></div>
+
+      <label class="auth-field">
+        <span>卡密</span>
+        <input type="text" id="rg-card" placeholder="请输入收到的卡密" autocomplete="off" maxlength="64">
+      </label>
+      <label class="auth-field">
+        <span>账号</span>
+        <input type="text" id="rg-user" placeholder="3-20 位，自己记住" autocomplete="username" maxlength="20">
+      </label>
+      <label class="auth-field">
+        <span>密码</span>
+        <input type="password" id="rg-pass" placeholder="6-32 位" autocomplete="new-password" maxlength="32">
+      </label>
+      <label class="auth-field">
+        <span>确认密码</span>
+        <input type="password" id="rg-pass2" placeholder="再次输入密码" autocomplete="new-password" maxlength="32">
+      </label>
+
+      <button class="auth-btn" id="btn-register" type="button">注 册</button>
+
+      <div class="auth-links">已有账号？<a href="login.html" id="go-login">返回登录</a></div>
+
+      <div class="auth-note">
+        注册成功后请<b>牢记账号与密码</b>，下次凭此凭证进入网站；卡密仅可使用一次。
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/guard.js"></script>
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

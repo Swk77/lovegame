@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>登录 · 情侣游戏</title>
+  <script>try{var m=JSON.parse(localStorage.getItem('themeMode'));if(m==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script>window.APP_BASE='';</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">情侣游戏</div>
+      <div class="auth-sub">输入你的凭证，进入二人世界</div>
+
+      <div class="auth-tip" id="lg-tip"></div>
+
+      <label class="auth-field">
+        <span>账号</span>
+        <input type="text" id="lg-user" placeholder="注册时设置的账号" autocomplete="username" maxlength="32">
+      </label>
+      <label class="auth-field">
+        <span>密码</span>
+        <input type="password" id="lg-pass" placeholder="请输入密码" autocomplete="current-password" maxlength="64">
+      </label>
+
+      <button class="auth-btn" id="btn-login" type="button">登 录</button>
+
+      <div class="auth-links">还没有凭证？<a href="register.html" id="go-register">注册账号</a></div>
+
+      <div class="auth-note">
+        凭证（账号 + 密码）由你在注册时自行设置，<b>请务必牢记</b>，否则将无法进入网站。
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/guard.js"></script>
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
